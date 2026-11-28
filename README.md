@@ -2,6 +2,8 @@
 
 A static storefront and catalog website for **Pawfect**, built with React, TypeScript, and Vite.
 
+**Live Demo:** https://demo-petshop-tan.vercel.app
+
 ## Tech Stack
 
 - **React 19** + **TypeScript**
