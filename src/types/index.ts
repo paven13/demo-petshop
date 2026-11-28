@@ -38,7 +38,7 @@ export interface Category {
   description: string;
   image: string;
   accentColor?: string;
-  popularPicksCount: number;
+  popularPicksCount?: number;
 }
 
 export interface Product {
@@ -47,7 +47,7 @@ export interface Product {
   categorySlug: string;
   categoryName: string;
   shortDescription: string;
-  price: number; // in INR
+  price?: number; // in INR
   originalPrice?: number;
   badge?: 'Pet Favourite' | 'Popular Pick' | 'Nutritious Choice' | 'Bestseller' | 'Staff Pick';
   image: string;

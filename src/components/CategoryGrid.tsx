@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { CATEGORIES } from '../config/categories';
 import type { Category } from '../types';
 
@@ -12,23 +12,22 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectCategory }) 
     <section id="categories" className="section-wrapper categories-section" aria-label="Product Categories">
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
-          <div className="section-pill-tag">
-            <Sparkles size={14} />
-            <span>Curated Collections</span>
+        <div className="section-header section-header-split">
+          <div>
+            <p className="section-eyebrow">01 / Departments</p>
+            <h2 className="section-title">Shop by department</h2>
           </div>
-          <h2 className="section-title">Everything for Your Favourite Companion</h2>
           <p className="section-description">
-            Find the little essentials that make every tail wag and every purr a little louder.
+            Select a shelf below to filter our stock by food, play, grooming, or bedding.
           </p>
         </div>
 
-        {/* Responsive 6-Card Grid */}
-        <div className="category-grid">
+        {/* 2-Column Horizontal Shelf List */}
+        <div className="category-shelf-grid">
           {CATEGORIES.map((cat: Category) => (
             <div
               key={cat.id}
-              className="category-card"
+              className="category-shelf-item"
               role="button"
               tabIndex={0}
               onClick={() => onSelectCategory(cat.slug)}
@@ -40,33 +39,22 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectCategory }) 
               }}
               aria-label={`Browse ${cat.name}`}
             >
-              <div className="category-image-wrap">
+              <div className="category-thumb-wrap">
                 <img
                   src={cat.image}
-                  alt={`${cat.name} products`}
+                  alt={`${cat.name} supplies`}
                   loading="lazy"
-                  width="400"
-                  height="250"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src =
-                      'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80';
-                  }}
+                  width="240"
+                  height="240"
                 />
-                <span className="category-card-badge">
-                  {cat.popularPicksCount}+ Essentials
-                </span>
               </div>
 
-              <div className="category-content">
-                <h3 className="category-title">
-                  <span>{cat.name}</span>
-                  <ArrowUpRight size={20} color="var(--color-orange-dark)" />
-                </h3>
-                <p className="category-desc">{cat.description}</p>
-                <div className="category-action-link">
-                  <span>Explore Items</span>
-                  <ArrowUpRight size={16} />
+              <div className="category-shelf-body">
+                <div className="category-shelf-top">
+                  <h3 className="category-title">{cat.name}</h3>
+                  <ArrowUpRight size={18} className="category-arrow" aria-hidden="true" />
                 </div>
+                <p className="category-desc">{cat.description}</p>
               </div>
             </div>
           ))}

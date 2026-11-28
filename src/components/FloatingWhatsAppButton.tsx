@@ -5,6 +5,10 @@ import { getGeneralWhatsAppLink } from '../utils/contact';
 export const FloatingWhatsAppButton: React.FC = () => {
   const whatsappUrl = getGeneralWhatsAppLink();
 
+  if (!whatsappUrl) {
+    return null;
+  }
+
   return (
     <aside
       className="floating-whatsapp-container"

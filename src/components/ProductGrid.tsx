@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Info } from 'lucide-react';
 import { FEATURED_PRODUCTS } from '../config/products';
 import { ProductCard } from './ProductCard';
 
@@ -45,19 +44,17 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
     <section id="shop-products" className="section-wrapper products-section" aria-label="Featured Products">
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
-          <div className="section-pill-tag">
-            <Sparkles size={14} />
-            <span>Featured Boutique Picks</span>
+        <div className="section-header section-header-split">
+          <div>
+            <p className="section-eyebrow">02 / Selected Stock</p>
+            <h2 className="section-title">Everyday staples we carry</h2>
           </div>
-          <h2 className="section-title">Little Things They&apos;ll Absolutely Love</h2>
           <p className="section-description">
-            Hand-picked delicacies, stimulating toys, and ultra-plush resting spots chosen with genuine
-            love for every breed and life stage.
+            Filter by category to view food, toys, brushes, and resting gear.
           </p>
         </div>
 
-        {/* Filter Pills */}
+        {/* Filter Tabs */}
         <div className="category-filter-bar" role="tablist" aria-label="Filter products by category">
           {filterTabs.map((tab) => (
             <button
@@ -77,25 +74,6 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
-        </div>
-
-        {/* Informative Sample Data Notice */}
-        <div
-          style={{
-            marginTop: '36px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '8px',
-            color: 'var(--color-charcoal-muted)',
-            fontSize: '0.85rem',
-            textAlign: 'center',
-          }}
-        >
-          <Info size={16} color="var(--color-orange-dark)" />
-          <span>
-            Prices and items shown are sample boutique stock. Click <strong>Enquire on WhatsApp</strong> for instant stock confirmation &amp; sizes!
-          </span>
         </div>
       </div>
     </section>

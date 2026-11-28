@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, MessageCircle, Mail, CheckCircle2, X } from 'lucide-react';
+import { Send, MessageCircle, Mail, CheckCircle2, X, Info } from 'lucide-react';
 import type { ContactFormData } from '../types';
 import { SHOP_CONFIG } from '../config/shop';
 import { getWhatsAppLink, getEmailMailtoLink } from '../utils/contact';
@@ -98,7 +98,7 @@ export const ContactForm: React.FC = () => {
               id="contact-name"
               type="text"
               className="form-input"
-              placeholder="e.g. Maya Sharma"
+              placeholder="Your full name"
               value={formData.fullName}
               onChange={(e) => {
                 setFormData({ ...formData, fullName: e.target.value });
@@ -118,7 +118,7 @@ export const ContactForm: React.FC = () => {
               id="contact-info"
               type="text"
               className="form-input"
-              placeholder="e.g. +91 98765 43210 or name@gmail.com"
+              placeholder="Phone number or email address"
               value={formData.contactInfo}
               onChange={(e) => {
                 setFormData({ ...formData, contactInfo: e.target.value });
@@ -170,9 +170,11 @@ export const ContactForm: React.FC = () => {
 
         {/* Static Site Handoff Note */}
         <div className="static-site-handoff-note">
-          ℹ️ <strong>Static Website Note:</strong> We value your privacy and do not store customer records
-          on a cloud server. Submitting prepares your message so you can send it directly to our team via
-          WhatsApp or Email.
+          <Info size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
+          <span>
+            <strong>Privacy note:</strong> No form data is stored on a server. Submitting prepares your
+            message so you can send it directly via WhatsApp or your email app.
+          </span>
         </div>
 
         <div className="form-submit-row">
@@ -221,25 +223,35 @@ export const ContactForm: React.FC = () => {
             </div>
 
             <div className="handoff-actions-grid">
-              <button
-                type="button"
-                onClick={handleSendViaWhatsApp}
-                className="btn btn-whatsapp"
-                style={{ width: '100%' }}
-              >
-                <MessageCircle size={18} />
-                <span>Continue on WhatsApp (Fastest)</span>
-              </button>
+              {SHOP_CONFIG.WHATSAPP_NUMBER && (
+                <button
+                  type="button"
+                  onClick={handleSendViaWhatsApp}
+                  className="btn btn-whatsapp"
+                  style={{ width: '100%' }}
+                >
+                  <MessageCircle size={18} />
+                  <span>Continue on WhatsApp (Fastest)</span>
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={handleSendViaEmail}
-                className="btn btn-secondary"
-                style={{ width: '100%' }}
-              >
-                <Mail size={18} />
-                <span>Open in Email App</span>
-              </button>
+              {SHOP_CONFIG.EMAIL_ADDRESS && (
+                <button
+                  type="button"
+                  onClick={handleSendViaEmail}
+                  className="btn btn-secondary"
+                  style={{ width: '100%' }}
+                >
+                  <Mail size={18} />
+                  <span>Open in Email App</span>
+                </button>
+              )}
+
+              {!SHOP_CONFIG.WHATSAPP_NUMBER && !SHOP_CONFIG.EMAIL_ADDRESS && (
+                <p style={{ fontSize: '0.9rem', color: 'var(--color-charcoal-muted)' }}>
+                  Direct WhatsApp and email channels have not been configured yet.
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -3,6 +3,10 @@ import { Quote, Sparkles, CheckCircle2 } from 'lucide-react';
 import { TESTIMONIALS } from '../config/siteContent';
 
 export const Testimonials: React.FC = () => {
+  if (TESTIMONIALS.length === 0) {
+    return null;
+  }
+
   return (
     <section className="section-wrapper testimonials-section" aria-label="Customer Testimonials">
       <div className="container">

@@ -4,6 +4,21 @@ import { SHOP_CONFIG } from '../config/shop';
 import { getGeneralWhatsAppLink, getPhoneTelLink } from '../utils/contact';
 
 export const LocationSection: React.FC = () => {
+  const hasAddress = Boolean(SHOP_CONFIG.SHOP_ADDRESS.fullFormatted);
+  const hasHours = Boolean(
+    SHOP_CONFIG.OPENING_HOURS.weekdays ||
+      SHOP_CONFIG.OPENING_HOURS.saturday ||
+      SHOP_CONFIG.OPENING_HOURS.sunday
+  );
+  const phoneLink = getPhoneTelLink();
+  const whatsappLink = getGeneralWhatsAppLink();
+  const hasMap = Boolean(SHOP_CONFIG.GOOGLE_MAPS_EMBED_URL);
+  const hasDirections = Boolean(SHOP_CONFIG.GOOGLE_MAPS_DIRECTIONS_URL);
+
+  if (!hasMap && !hasAddress && !hasHours && !phoneLink && !whatsappLink && !hasDirections) {
+    return null;
+  }
+
   return (
     <section id="store-location" className="section-wrapper location-section" aria-label="Store Location">
       <div className="container">

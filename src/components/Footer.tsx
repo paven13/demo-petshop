@@ -1,4 +1,4 @@
-import { Heart, MapPin, Phone, MessageCircle, Mail, Clock } from 'lucide-react';
+import { MapPin, Phone, MessageCircle, Mail, Clock } from 'lucide-react';
 import { SHOP_CONFIG } from '../config/shop';
 import { CATEGORIES } from '../config/categories';
 import { getGeneralWhatsAppLink, getPhoneTelLink, getEmailMailtoLink } from '../utils/contact';
@@ -9,6 +9,12 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigateCategory }) => {
   const currentYear = new Date().getFullYear();
+  const hasContactCol = Boolean(
+    SHOP_CONFIG.SHOP_ADDRESS.fullFormatted ||
+      SHOP_CONFIG.OPENING_HOURS.weekdays ||
+      SHOP_CONFIG.PHONE_NUMBER ||
+      SHOP_CONFIG.EMAIL_ADDRESS
+  );
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -27,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateCategory }) => {
   return (
     <footer className="site-footer" role="contentinfo">
       <div className="container">
-        <div className="footer-top-grid">
+        <div className={`footer-top-grid ${hasContactCol ? 'has-4-cols' : 'has-3-cols'}`}>
           {/* Brand Column */}
           <div className="footer-brand-col">
             <div className="brand-logo-link" style={{ cursor: 'pointer' }}>
@@ -50,8 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateCategory }) => {
             </div>
 
             <p>
-              Where every wag, purr, and joyful leap finds a warm home. Handcrafted selection of pet
-              nutrition, playful puzzles, and gentle wellness items for your beloved companions.
+              Everyday pet food, toys, grooming supplies, and bedding for dogs and cats.
             </p>
 
             {/* Social links (if configured) */}
@@ -84,15 +89,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateCategory }) => {
                   </svg>
                 </a>
               )}
-              <a
-                href={getGeneralWhatsAppLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-circle-link"
-                aria-label={`Chat with ${SHOP_CONFIG.SHOP_NAME} on WhatsApp`}
-              >
-                <MessageCircle size={18} />
-              </a>
+              {getGeneralWhatsAppLink() && (
+                <a
+                  href={getGeneralWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-circle-link"
+                  aria-label={`Chat with ${SHOP_CONFIG.SHOP_NAME} on WhatsApp`}
+                >
+                  <MessageCircle size={18} />
+                </a>
+              )}
             </div>
           </div>
 
@@ -163,43 +170,58 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateCategory }) => {
           </div>
 
           {/* Store Hours & Contact Info */}
-          <div>
-            <h4 className="footer-col-title">Visit &amp; Contact</h4>
-            <div className="footer-contact-details">
-              <div className="footer-contact-item">
-                <MapPin size={18} />
-                <span>{SHOP_CONFIG.SHOP_ADDRESS.fullFormatted}</span>
-              </div>
-              <div className="footer-contact-item">
-                <Clock size={18} />
-                <div>
-                  <p>{SHOP_CONFIG.OPENING_HOURS.weekdays}</p>
-                  <p>{SHOP_CONFIG.OPENING_HOURS.saturday}</p>
-                  <p>{SHOP_CONFIG.OPENING_HOURS.sunday}</p>
-                </div>
-              </div>
-              <div className="footer-contact-item">
-                <Phone size={18} />
-                <a
-                  href={getPhoneTelLink()}
-                  style={{ color: '#C8D8CE' }}
-                  aria-label={`Call ${SHOP_CONFIG.PHONE_NUMBER}`}
-                >
-                  {SHOP_CONFIG.PHONE_NUMBER}
-                </a>
-              </div>
-              <div className="footer-contact-item">
-                <Mail size={18} />
-                <a
-                  href={getEmailMailtoLink()}
-                  style={{ color: '#C8D8CE' }}
-                  aria-label={`Email ${SHOP_CONFIG.EMAIL_ADDRESS}`}
-                >
-                  {SHOP_CONFIG.EMAIL_ADDRESS}
-                </a>
+          {(SHOP_CONFIG.SHOP_ADDRESS.fullFormatted ||
+            SHOP_CONFIG.OPENING_HOURS.weekdays ||
+            SHOP_CONFIG.PHONE_NUMBER ||
+            SHOP_CONFIG.EMAIL_ADDRESS) && (
+            <div>
+              <h4 className="footer-col-title">Visit &amp; Contact</h4>
+              <div className="footer-contact-details">
+                {SHOP_CONFIG.SHOP_ADDRESS.fullFormatted && (
+                  <div className="footer-contact-item">
+                    <MapPin size={18} />
+                    <span>{SHOP_CONFIG.SHOP_ADDRESS.fullFormatted}</span>
+                  </div>
+                )}
+                {(SHOP_CONFIG.OPENING_HOURS.weekdays ||
+                  SHOP_CONFIG.OPENING_HOURS.saturday ||
+                  SHOP_CONFIG.OPENING_HOURS.sunday) && (
+                  <div className="footer-contact-item">
+                    <Clock size={18} />
+                    <div>
+                      {SHOP_CONFIG.OPENING_HOURS.weekdays && <p>{SHOP_CONFIG.OPENING_HOURS.weekdays}</p>}
+                      {SHOP_CONFIG.OPENING_HOURS.saturday && <p>{SHOP_CONFIG.OPENING_HOURS.saturday}</p>}
+                      {SHOP_CONFIG.OPENING_HOURS.sunday && <p>{SHOP_CONFIG.OPENING_HOURS.sunday}</p>}
+                    </div>
+                  </div>
+                )}
+                {SHOP_CONFIG.PHONE_NUMBER && (
+                  <div className="footer-contact-item">
+                    <Phone size={18} />
+                    <a
+                      href={getPhoneTelLink()}
+                      style={{ color: '#C8D8CE' }}
+                      aria-label={`Call ${SHOP_CONFIG.PHONE_NUMBER}`}
+                    >
+                      {SHOP_CONFIG.PHONE_NUMBER}
+                    </a>
+                  </div>
+                )}
+                {SHOP_CONFIG.EMAIL_ADDRESS && (
+                  <div className="footer-contact-item">
+                    <Mail size={18} />
+                    <a
+                      href={getEmailMailtoLink()}
+                      style={{ color: '#C8D8CE' }}
+                      aria-label={`Email ${SHOP_CONFIG.EMAIL_ADDRESS}`}
+                    >
+                      {SHOP_CONFIG.EMAIL_ADDRESS}
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Footer Bottom Bar */}
@@ -208,13 +230,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateCategory }) => {
             &copy; {currentYear} <strong>{SHOP_CONFIG.SHOP_NAME}</strong>. All rights reserved.
           </p>
 
-          <div className="footer-tagline-pill">
-            <Heart size={14} fill="currentColor" />
-            <span>Made with love for every paw.</span>
-          </div>
-
           <p style={{ fontSize: '0.82rem' }}>
-            Local Pet Boutique &bull; {SHOP_CONFIG.SHOP_TAGLINE}
+            {SHOP_CONFIG.SHOP_TAGLINE}
           </p>
         </div>
       </div>

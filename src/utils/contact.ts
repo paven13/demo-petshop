@@ -4,6 +4,7 @@ import { SHOP_CONFIG } from '../config/shop';
  * Generate official WhatsApp chat link with properly encoded message.
  */
 export function getWhatsAppLink(message?: string): string {
+  if (!SHOP_CONFIG.WHATSAPP_NUMBER) return '';
   const base = `https://wa.me/${SHOP_CONFIG.WHATSAPP_NUMBER}`;
   if (!message) return base;
   return `${base}?text=${encodeURIComponent(message)}`;
@@ -31,6 +32,7 @@ export function getGeneralWhatsAppLink(): string {
  * Quick telephone call link:
  */
 export function getPhoneTelLink(): string {
+  if (!SHOP_CONFIG.PHONE_TEL) return '';
   return `tel:${SHOP_CONFIG.PHONE_TEL}`;
 }
 
@@ -38,6 +40,7 @@ export function getPhoneTelLink(): string {
  * Formatted email draft link
  */
 export function getEmailMailtoLink(subject = 'Store Enquiry', body = ''): string {
+  if (!SHOP_CONFIG.EMAIL_ADDRESS) return '';
   const encodedSub = encodeURIComponent(`[${SHOP_CONFIG.SHOP_NAME}] ${subject}`);
   const encodedBody = encodeURIComponent(body);
   return `mailto:${SHOP_CONFIG.EMAIL_ADDRESS}?subject=${encodedSub}&body=${encodedBody}`;

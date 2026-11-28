@@ -1,51 +1,36 @@
 import React from 'react';
-import { Utensils, Gamepad2, Sparkles, ShieldCheck, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { SERVICE_OFFERINGS } from '../config/siteContent';
 
 export const ServicesSection: React.FC = () => {
-  const getServiceIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Utensils':
-        return <Utensils size={24} />;
-      case 'Gamepad2':
-        return <Gamepad2 size={24} />;
-      case 'Sparkles':
-        return <Sparkles size={24} />;
-      case 'ShieldCheck':
-        return <ShieldCheck size={24} />;
-      default:
-        return <Sparkles size={24} />;
-    }
-  };
-
   return (
     <section id="services" className="section-wrapper services-section" aria-label="Services and Offerings">
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
-          <div className="section-pill-tag">
-            <Sparkles size={14} />
-            <span>Store Offerings</span>
+        <div className="section-header section-header-split">
+          <div>
+            <p className="section-eyebrow">05 / Store Offerings</p>
+            <h2 className="section-title">What you&apos;ll find in store</h2>
           </div>
-          <h2 className="section-title">Carefully Curated For Every Companion</h2>
           <p className="section-description">
-            Explore our specialized store departments stocked with reliable essentials designed for your
-            pet&apos;s physical health and joyful play.
+            Four core areas stocked for daily feeding, play, coat care, and home hygiene.
           </p>
         </div>
 
-        {/* 4 Offering Cards */}
-        <div className="services-grid">
-          {SERVICE_OFFERINGS.map((service) => (
-            <div key={service.id} className="service-card">
-              <div className="service-icon-box">{getServiceIcon(service.iconName)}</div>
-              <h3 className="service-title">{service.title}</h3>
+        {/* 2x2 Architectural Grid */}
+        <div className="services-table-grid">
+          {SERVICE_OFFERINGS.map((service, index) => (
+            <div key={service.id} className="service-cell">
+              <div className="service-cell-head">
+                <span className="service-index">0{index + 1}</span>
+                <h3 className="service-title">{service.title}</h3>
+              </div>
               <p className="service-desc">{service.description}</p>
 
               <ul className="service-features-list" aria-label={`${service.title} highlights`}>
                 {service.features.map((item, idx) => (
                   <li key={idx} className="service-feature-item">
-                    <Check size={14} />
+                    <Check size={14} aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

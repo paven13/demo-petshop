@@ -49,32 +49,33 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         )}
 
         {/* Pricing */}
-        <div className="product-footer-row">
-          <div className="product-price-box">
-            <span className="product-price">{formatPriceINR(product.price)}</span>
-            {product.originalPrice && (
-              <span className="product-original-price">
-                {formatPriceINR(product.originalPrice)}
-              </span>
-            )}
+        {product.price !== undefined && (
+          <div className="product-footer-row">
+            <div className="product-price-box">
+              <span className="product-price">{formatPriceINR(product.price)}</span>
+              {product.originalPrice !== undefined && (
+                <span className="product-original-price">
+                  {formatPriceINR(product.originalPrice)}
+                </span>
+              )}
+            </div>
           </div>
-          <span style={{ fontSize: '0.78rem', color: 'var(--color-charcoal-light)' }}>
-            Sample price
-          </span>
-        </div>
+        )}
 
         {/* Action: Enquire on WhatsApp */}
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-whatsapp"
-          style={{ width: '100%', padding: '12px 18px', fontSize: '0.92rem' }}
-          aria-label={`Enquire on WhatsApp about ${product.name}`}
-        >
-          <MessageCircle size={18} />
-          <span>Enquire on WhatsApp</span>
-        </a>
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-whatsapp"
+            style={{ width: '100%', padding: '12px 18px', fontSize: '0.92rem' }}
+            aria-label={`Enquire on WhatsApp about ${product.name}`}
+          >
+            <MessageCircle size={18} />
+            <span>Enquire on WhatsApp</span>
+          </a>
+        )}
       </div>
     </article>
   );

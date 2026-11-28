@@ -143,16 +143,18 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
 
           {/* Header Action Buttons */}
           <div className="header-actions">
-            <a
-              href={getGeneralWhatsAppLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-whatsapp btn-sm desktop-contact-btn"
-              aria-label="Chat with us on WhatsApp"
-            >
-              <MessageCircle size={17} />
-              <span>WhatsApp</span>
-            </a>
+            {getGeneralWhatsAppLink() && (
+              <a
+                href={getGeneralWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp btn-sm desktop-contact-btn"
+                aria-label="Chat with us on WhatsApp"
+              >
+                <MessageCircle size={17} />
+                <span>WhatsApp</span>
+              </a>
+            )}
 
             {/* Mobile Hamburger Button */}
             <button
@@ -243,25 +245,29 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
 
         {/* Drawer Quick Actions */}
         <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <a
-            href={getGeneralWhatsAppLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-whatsapp"
-            style={{ width: '100%' }}
-          >
-            <MessageCircle size={18} />
-            <span>Chat on WhatsApp</span>
-          </a>
-          <a
-            href="#store-location"
-            onClick={(e) => handleNavClick(e, 'store-location')}
-            className="btn btn-secondary"
-            style={{ width: '100%' }}
-          >
-            <MapPin size={18} />
-            <span>Find Our Store</span>
-          </a>
+          {getGeneralWhatsAppLink() && (
+            <a
+              href={getGeneralWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+              style={{ width: '100%' }}
+            >
+              <MessageCircle size={18} />
+              <span>Chat on WhatsApp</span>
+            </a>
+          )}
+          {(SHOP_CONFIG.GOOGLE_MAPS_EMBED_URL || SHOP_CONFIG.SHOP_ADDRESS.fullFormatted) && (
+            <a
+              href="#store-location"
+              onClick={(e) => handleNavClick(e, 'store-location')}
+              className="btn btn-secondary"
+              style={{ width: '100%' }}
+            >
+              <MapPin size={18} />
+              <span>Find Our Store</span>
+            </a>
+          )}
         </div>
       </aside>
     </>
